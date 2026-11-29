@@ -1,7 +1,7 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 import { RACE } from './site'
-import { fetchStakeStandings, stakeApiEnabled } from './stakeApi'
+import { fetchStakeAllTime, fetchStakeStandings, stakeApiEnabled } from './stakeApi'
 
 // Standings for FinBuck's monthly Stake race.
 //
@@ -38,7 +38,12 @@ export type Standings = {
   source: 'api' | 'csv' | 'sample' | 'archive'
   /** A finished race being looked back on, not the one running now. */
   isPast?: boolean
+  /** Only Stake-exclusive games count toward this race. */
+  stakeOnly?: boolean
 }
+
+/** Races from RACE.stakeOnlyFrom on count only Stake-exclusive games. */
+export const isStakeOnly = (startsAt: number) => startsAt >= RACE.stakeOnlyFrom
 
 const DATA_DIR = path.join(process.cwd(), 'data')
 const REAL = path.join(DATA_DIR, 'leaderboard.csv')
@@ -125,9 +130,10 @@ export async function getStandings(): Promise<Standings> {
   if (stakeApiEnabled()) void archiveRace(previousWindow(race.startsAt)).catch(() => {})
 
   // Live from Stake when the API is configured and answers.
-  const live = await fetchStakeStandings(race.startsAt, race.endsAt)
+  const stakeOnly = isStakeOnly(race.startsAt)
+  const live = await fetchStakeStandings(race.startsAt, race.endsAt, stakeOnly)
   if (live) {
-    return { prizePool: RACE.prizePool, prizes: PRIZES, competitors: live, updatedAt: Date.now(), isSample: false, source: 'api', ...race }
+    return { prizePool: RACE.prizePool, prizes: PRIZES, competitors: live, updatedAt: Date.now(), isSample: false, source: 'api', stakeOnly, ...race }
   }
 
   let competitors: Competitor[] = []
@@ -149,7 +155,7 @@ export async function getStandings(): Promise<Standings> {
     }
   }
 
-  return { prizePool: RACE.prizePool, prizes: PRIZES, competitors, updatedAt, isSample, source: isSample ? 'sample' : 'csv', ...race }
+  return { prizePool: RACE.prizePool, prizes: PRIZES, competitors, updatedAt, isSample, source: isSample ? 'sample' : 'csv', stakeOnly, ...race }
 }
 
 /**
@@ -234,7 +240,7 @@ async function archiveRace(w: { startsAt: number; endsAt: number }): Promise<Sna
   const existing = await readSnapshot(key)
   if (existing && existing.savedAt >= w.endsAt + FREEZE_AFTER_MS) return existing
 
-  const rows = await fetchStakeStandings(w.startsAt, w.endsAt)
+  const rows = await fetchStakeStandings(w.startsAt, w.endsAt, isStakeOnly(w.startsAt))
   if (!rows) return existing
   const snapshot: Snapshot = {
     startsAt: w.startsAt,
@@ -270,6 +276,7 @@ export async function getPastStandings(key: string): Promise<Standings | null> {
     isSample: false,
     source: 'archive',
     isPast: true,
+    stakeOnly: isStakeOnly(w.startsAt),
   }
 }
 
@@ -302,4 +309,15 @@ export async function listPastRaces(now = Date.now()): Promise<{ key: string; st
     .map((key) => ({ key, ...windowFromKey(key)! }))
     .filter((r) => r.startsAt && r.startsAt <= heldStart && isFinished(r, now))
     .sort((a, b) => b.startsAt - a.startsAt)
+}
+
+/**
+ * Everyone who has wagered under the code, all time, for the leaderboard
+ * roller's wager mode. Falls back to the current race when Stake isn't
+ * connected (e.g. locally).
+ */
+export async function getAllTimeStandings(): Promise<Competitor[]> {
+  const all = await fetchStakeAllTime()
+  if (all) return all
+  return (await getStandings()).competitors
 }

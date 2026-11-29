@@ -88,6 +88,9 @@ export default async function LeaderboardPage({ searchParams }: { searchParams?:
           <span className="block text-[clamp(4rem,16vw,9rem)] leading-[1] text-white">
             <CountUp value={race.prizePool} />
           </span>
+          {race.stakeOnly && (
+            <span className="mt-1 block text-[clamp(1.9rem,7vw,4rem)] leading-[0.9] text-gold sm:mt-2">Stake Only</span>
+          )}
           <span
             className="mt-1 block text-[clamp(2.75rem,11vw,6.5rem)] leading-[0.9] text-accent-bright sm:mt-2"
             style={{ textShadow: '0 0 44px rgba(0,255,135,0.35)' }}
@@ -109,8 +112,30 @@ export default async function LeaderboardPage({ searchParams }: { searchParams?:
           <span className="inline-block align-middle -mt-1">
             <CopyButton code={CODE} />
           </span>{' '}
-          on {PARTNER.name}. Every wager counts, and the top {prizes.length} split the pool when the race closes.
+          on {PARTNER.name}.{' '}
+          {race.stakeOnly
+            ? `Only wagers on Stake-exclusive games count, and the top ${prizes.length} split the pool when the race closes.`
+            : `Every wager counts, and the top ${prizes.length} split the pool when the race closes.`}
         </p>
+        )}
+
+        {/* How to spot a game that counts */}
+        {race.stakeOnly && (
+          <div
+            className="relative mx-auto mt-6 max-w-xl border border-gold/30 bg-gold/[0.06] px-5 py-4 text-left"
+            style={{ clipPath: 'polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)' }}
+          >
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">Which games count?</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+              Only Stake-exclusive games, the ones you can&apos;t play anywhere else. On {PARTNER.name} they&apos;re grouped
+              under <span className="font-semibold text-white">Only on Stake</span> in the casino. Our{' '}
+              <Link href="/vschat" className="font-semibold text-gold underline-offset-2 hover:underline">
+                Slot Battles picker
+              </Link>{' '}
+              can list them too: set it to &ldquo;Only on Stake&rdquo;. Wagers on other games don&apos;t count toward
+              this leaderboard.
+            </p>
+          </div>
         )}
 
         <div className="relative mt-8 flex justify-center">

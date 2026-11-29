@@ -110,22 +110,46 @@ export function parseStakeLeaderboardCsv(text: string, amount: 'weighted' | 'wag
  * file. Cached for a minute so page loads and the roller's polling don't
  * each call Stake.
  */
-export async function fetchStakeStandings(startsAt: number, endsAt: number): Promise<Competitor[] | null> {
+export async function fetchStakeStandings(startsAt: number, endsAt: number, stakeOnly = false): Promise<Competitor[] | null> {
   const token = process.env.STAKE_API_KEY
   if (!token) return null
 
-  const amount = process.env.STAKE_LEADERBOARD_AMOUNT === 'wagered' ? 'wagered' : 'weighted'
   const end = Math.min(endsAt - 1, Date.now())
   if (end < startsAt) return null // the race hasn't started yet
-  const cacheKey = `${startsAt}-${endsAt}-${amount}`
+  return fetchBoard(token, `${startsAt}-${endsAt}`, stakeOnly, (url) => {
+    url.searchParams.set('timePeriod', 'customRange')
+    url.searchParams.set('startDate', String(startsAt))
+    url.searchParams.set('endDate', String(end))
+  })
+}
+
+/**
+ * Everyone who has ever wagered under the code, all time (Stake's
+ * timePeriod=allTime), ranked the same way as the race board. Used by the
+ * leaderboard roller's wager mode. Null to fall back.
+ */
+export async function fetchStakeAllTime(): Promise<Competitor[] | null> {
+  const token = process.env.STAKE_API_KEY
+  if (!token) return null
+  return fetchBoard(token, 'all-time', false, (url) => url.searchParams.set('timePeriod', 'allTime'))
+}
+
+/** Fetches one board from Stake, paging through it; cached a minute per `key`. */
+async function fetchBoard(
+  token: string,
+  key: string,
+  stakeOnly: boolean,
+  setPeriod: (url: URL) => void,
+): Promise<Competitor[] | null> {
+  const amount = process.env.STAKE_LEADERBOARD_AMOUNT === 'wagered' ? 'wagered' : 'weighted'
+  const cacheKey = `${key}-${amount}-${stakeOnly ? 'exclusive' : 'all'}`
   const hit = cache.get(cacheKey)
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.rows
 
   const url = new URL(process.env.STAKE_API_URL || DEFAULT_URL)
-  url.searchParams.set('timePeriod', 'customRange')
-  url.searchParams.set('startDate', String(startsAt))
-  url.searchParams.set('endDate', String(end))
-  url.searchParams.set('isStakeExclusive', 'false')
+  setPeriod(url)
+  // true restricts the board to Stake-exclusive ("Only on Stake") games.
+  url.searchParams.set('isStakeExclusive', stakeOnly ? 'true' : 'false')
   url.searchParams.set('limit', String(ROWS))
   if (process.env.STAKE_CAMPAIGN_IDS) url.searchParams.set('campaignIds', process.env.STAKE_CAMPAIGN_IDS)
 

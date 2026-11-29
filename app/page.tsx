@@ -260,13 +260,13 @@ export default async function Home() {
         <Reveal>
           <div className="mx-auto max-w-5xl">
             <SectionHeading
-              eyebrow={race.isPast ? 'Final standings' : 'Live race'}
+              eyebrow={race.isPast ? 'Final standings' : race.stakeOnly ? 'Live race · Stake-only games' : 'Live race'}
               title={
                 <>
                   <span className="block text-[4.5rem] text-white sm:text-[8rem]">
                     <CountUp value={race.prizePool} />
                   </span>
-                  <span className="block text-white">Leaderboard</span>
+                  <span className="block text-white">{race.stakeOnly ? 'Stake Only Leaderboard' : 'Leaderboard'}</span>
                 </>
               }
               className="mb-16"
@@ -275,7 +275,8 @@ export default async function Home() {
                 <>Final results from the last race. The top {race.prizes.length} shared the pool.</>
               ) : (
                 <>
-                  Wager under code {CODE} on {PARTNER.name} to climb the ranks. The top {race.prizes.length} split the pool
+                  Wager under code {CODE} on {PARTNER.name}
+                  {race.stakeOnly ? ' on Stake-exclusive games' : ''} to climb the ranks. The top {race.prizes.length} split the pool
                   when the race closes.
                 </>
               )}

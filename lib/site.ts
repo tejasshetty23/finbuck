@@ -34,6 +34,11 @@ export const RACE = {
    */
   earlier: { dayOfMonth: 25, until: Date.UTC(2026, 10, 1) },
   /**
+   * Races starting on or after this date count only Stake-exclusive ("Only on
+   * Stake") games. Earlier races counted every game.
+   */
+  stakeOnlyFrom: Date.UTC(2026, 10, 26),
+  /**
    * The site keeps showing the race that just ended until this hour (UTC) on
    * race day, then switches to the new one. Stake posts its final daily
    * update at 01:45 UTC, so the finished race's last standings show first.

@@ -12,7 +12,16 @@ import WagerRoller from './WagerRoller'
  * Both stay mounted while switching, so a mode's state (range, threshold,
  * last result) survives flipping back and forth.
  */
-export default function LeaderboardRoller({ places, paidPlaces }: { places: Place[]; paidPlaces: number }) {
+export default function LeaderboardRoller({
+  places,
+  allTime,
+  paidPlaces,
+}: {
+  places: Place[]
+  /** Everyone who has wagered under the code, all time (wager mode). */
+  allTime: Place[]
+  paidPlaces: number
+}) {
   const [mode, setMode] = useState<'place' | 'wager'>('place')
 
   const options = [
@@ -50,7 +59,7 @@ export default function LeaderboardRoller({ places, paidPlaces }: { places: Plac
         <NumberRoller min={1} max={paidPlaces} places={places} paidPlaces={paidPlaces} />
       </div>
       <div className={mode === 'wager' ? '' : 'hidden'}>
-        <WagerRoller places={places} />
+        <WagerRoller placesAll={allTime} placesMonth={places} />
       </div>
     </div>
   )

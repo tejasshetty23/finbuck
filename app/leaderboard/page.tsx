@@ -282,6 +282,20 @@ export default async function LeaderboardPage({ searchParams }: { searchParams?:
               </p>
             </div>
           </div>
+
+          {/* Fair play warning */}
+          <div
+            className="mx-auto mt-3 flex max-w-3xl items-start gap-3 bg-[#FF6B6B]/[0.08] p-4 shadow-[inset_0_0_0_1px_rgba(255,107,107,0.35)] sm:items-center"
+            style={{ clipPath: 'polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)' }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" strokeWidth={2} className="mt-0.5 h-5 w-5 shrink-0 sm:mt-0" aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a1.5 1.5 0 001.29 2.25h17.78A1.5 1.5 0 0022.18 18L13.71 3.86a1.5 1.5 0 00-2.42 0z" />
+            </svg>
+            <p className="text-[13px] leading-relaxed text-muted">
+              <span className="font-bold text-[#FF6B6B]">Fair play: </span>
+              Anyone found abusing the leaderboard will be removed from it and have their prize terminated.
+            </p>
+          </div>
         </Reveal>
       </section>
     </div>

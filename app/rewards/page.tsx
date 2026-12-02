@@ -55,6 +55,15 @@ const PERKS: Perk[] = [
     steps: ['Play any game on Stake', 'Rakeback builds as you bet'],
   },
   {
+    tag: '$75K+ wagered',
+    lead: '5–10%',
+    title: 'Custom lossback',
+    desc: 'Get 5–10% of your losses back. You must wager at least $75K to be eligible. Open a ticket for more info.',
+    steps: ['Wager at least $75K', 'Open a Discord ticket for details'],
+    cta: 'Open a ticket',
+    href: SOCIALS.discord.href,
+  },
+  {
     tag: 'Every rank-up',
     lead: '100%',
     title: 'Rank up bonus boost',

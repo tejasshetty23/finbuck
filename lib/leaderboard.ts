@@ -180,6 +180,24 @@ export function prizeFor(prizes: Prize[], position: number) {
   return prizes.find((p) => p.position === position)?.amount ?? null
 }
 
+/**
+ * Standings in the shape the rollers use, safe to send to a browser: names are
+ * masked unless `reveal` is set. Full usernames must never reach the public,
+ * in an API response or in props passed to a client component. Masked names
+ * that come out identical get their place added, so each stays one entry.
+ */
+export function toPlaces(competitors: Competitor[], prizes: Prize[], reveal: boolean) {
+  const masks = competitors.map((c) => maskName(c.name))
+  const count = new Map<string, number>()
+  for (const m of masks) count.set(m.toLowerCase(), (count.get(m.toLowerCase()) ?? 0) + 1)
+  return competitors.map((c, i) => ({
+    position: c.position,
+    name: reveal ? c.name : count.get(masks[i].toLowerCase())! > 1 ? `${masks[i]} #${c.position}` : masks[i],
+    wagered: c.wagered,
+    prize: prizeFor(prizes, c.position),
+  }))
+}
+
 export function usd(n: number, cents = false) {
   return n.toLocaleString('en-US', {
     style: 'currency',

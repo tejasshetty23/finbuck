@@ -7,7 +7,8 @@ import Reveal from '../../components/Reveal'
 import SectionHeading from '../../components/SectionHeading'
 import SpinWheel from '../../components/SpinWheel'
 import { SOCIALS } from '../../lib/site'
-import { getAllTimeStandings, getStandings, prizeFor } from '../../lib/leaderboard'
+import { getAllTimeStandings, getStandings, toPlaces } from '../../lib/leaderboard'
+import { isHost } from '../../lib/host'
 
 // Rendered fresh on every request. Not ISR (revalidate): Next 13.5 can cache a
 // 304 from a browser's conditional request as the page itself, after which
@@ -57,15 +58,11 @@ const smallCut = 'polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 10
 
 export default async function WheelSpinPage() {
   const [race, allTimeRows] = await Promise.all([getStandings(), getAllTimeStandings()])
-  const allTime = allTimeRows.map((c) => ({ position: c.position, name: c.name, wagered: c.wagered, prize: null }))
-  // Full usernames, unmasked: the roller is a stream tool and the drawn
-  // place's holder is read out on air. (The leaderboard page still masks.)
-  const places = race.competitors.map((c) => ({
-    position: c.position,
-    name: c.name,
-    wagered: c.wagered,
-    prize: prizeFor(race.prizes, c.position),
-  }))
+  // These lists end up in the page source, so names are masked unless this is
+  // an unlocked host browser (lib/host.ts).
+  const host = isHost()
+  const allTime = toPlaces(allTimeRows, [], host)
+  const places = toPlaces(race.competitors, race.prizes, host)
   return (
     <div className="px-6 pb-24 pt-[72px]">
       <div className="mx-auto max-w-6xl">
@@ -74,7 +71,7 @@ export default async function WheelSpinPage() {
             numberPicker={
               <div className="mx-auto w-full max-w-3xl">
                 <Panel tone="accent" innerClassName="p-7 sm:p-10">
-                  <LeaderboardRoller places={places} allTime={allTime} paidPlaces={race.prizes.length} />
+                  <LeaderboardRoller places={places} allTime={allTime} paidPlaces={race.prizes.length} host={host} />
                 </Panel>
               </div>
             }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import HostUnlock from './HostUnlock'
 import NumberRoller, { type Place } from './NumberRoller'
 import WagerRoller from './WagerRoller'
 
@@ -16,13 +17,19 @@ export default function LeaderboardRoller({
   places,
   allTime,
   paidPlaces,
+  host: hostProp,
 }: {
   places: Place[]
   /** Everyone who has wagered under the code, all time (wager mode). */
   allTime: Place[]
   paidPlaces: number
+  /** This browser is unlocked to see full usernames. */
+  host: boolean
 }) {
   const [mode, setMode] = useState<'place' | 'wager'>('place')
+  // Unlocking or locking remounts both rollers (via key), so they fetch the
+  // standings again with, or without, full usernames.
+  const [host, setHost] = useState(hostProp)
 
   const options = [
     { id: 'place' as const, label: 'By place' },
@@ -56,11 +63,13 @@ export default function LeaderboardRoller({
       </div>
 
       <div className={mode === 'place' ? '' : 'hidden'}>
-        <NumberRoller min={1} max={paidPlaces} places={places} paidPlaces={paidPlaces} />
+        <NumberRoller key={`n${host}`} min={1} max={paidPlaces} places={places} paidPlaces={paidPlaces} />
       </div>
       <div className={mode === 'wager' ? '' : 'hidden'}>
-        <WagerRoller placesAll={allTime} placesMonth={places} />
+        <WagerRoller key={`w${host}`} placesAll={allTime} placesMonth={places} />
       </div>
+
+      <HostUnlock host={host} onChange={setHost} />
     </div>
   )
 }

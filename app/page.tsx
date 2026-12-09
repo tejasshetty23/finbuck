@@ -7,6 +7,8 @@ import Podium from '../components/Podium'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import Ticker from '../components/Ticker'
+import Santa from '../components/christmas/Santa'
+import { HeadingHat } from '../components/christmas/Decorations'
 import { PartnerWordmark } from '../components/PartnerLogo'
 import { CODE, MILESTONES, MILESTONES_OVER, PARTNER, RACE, SIGNUP_URL, SOCIALS } from '../lib/site'
 import { getStandings, prizeFor, usd } from '../lib/leaderboard'
@@ -91,11 +93,14 @@ export default async function Home() {
 
           {/* The headline, set like the header wordmark: same face, same 8°
               slant. FINBUCKS in white, REWARDS a step down in green. */}
-          <h1 className="font-display relative mt-5 -skew-x-[8deg] leading-[0.86] tracking-[0.02em]">
+          <h1 className="xmas-hero font-display relative mt-5 -skew-x-[8deg] leading-[0.86] tracking-[0.02em]">
             <span aria-hidden className="pointer-events-none absolute inset-0 skew-x-[8deg]">
               <HeadingGifts size="lg" />
             </span>
-            <span className="block text-[clamp(4.5rem,17vw,10rem)] text-white">FinBucks</span>
+            <span className="block text-[clamp(4.5rem,17vw,10rem)] text-white">
+              FinBucks
+              <HeadingHat />
+            </span>
             <span className="block text-[clamp(2.9rem,10.5vw,6.5rem)] text-accent-bright [text-shadow:0_0_32px_rgba(0,255,135,0.32)]">
               Rewards
             </span>
@@ -141,8 +146,10 @@ export default async function Home() {
 
             <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
               {/* Green banner, after arj's "Play with code" card */}
+              <div className="relative">
+              <Santa className="absolute right-7" style={{ top: -46 }} />
               <div
-                className="relative overflow-hidden p-8 text-[#0B0E2A] sm:p-10"
+                className="relative h-full overflow-hidden p-8 text-[#0B0E2A] sm:p-10"
                 style={{
                   clipPath: chamfer,
                   background: 'linear-gradient(135deg, #3DFFA4 0%, #00FF87 45%, #00D973 100%)',
@@ -203,6 +210,7 @@ export default async function Home() {
                   </div>
                   </div>
                 </div>
+              </div>
               </div>
 
               {/* Code panel */}
@@ -265,11 +273,13 @@ export default async function Home() {
                 <>
                   <span className="block text-[4.5rem] text-white sm:text-[8rem]">
                     <CountUp value={race.prizePool} />
+                    <HeadingHat />
                   </span>
                   <span className="block text-white">{race.stakeOnly ? 'Stake Only Leaderboard' : 'Leaderboard'}</span>
                 </>
               }
               className="mb-16"
+              hat={false}
             >
               {race.isPast ? (
                 <>Final results from the last race. The top {race.prizes.length} shared the pool.</>

@@ -5,6 +5,7 @@ import SlotReel, { slotImage, type Slot, type SlotReelHandle } from '../../compo
 import Button from '../../components/Button'
 import Panel from '../../components/Panel'
 import Reveal from '../../components/Reveal'
+import { HeadingHat } from '../../components/christmas/Decorations'
 
 // The two sides' colours: the site's green for the house, a soft violet
 // for the challenger so the pair still reads as two without leaving the
@@ -384,7 +385,10 @@ export default function VsChatPage() {
                 Live slot duel
               </p>
               <h1 className="font-display mt-2 -skew-x-[8deg] text-[clamp(2.8rem,8vw,4.5rem)] leading-[0.9]">
-                Slot <span className="text-accent-bright">battles</span>
+                <span className="relative inline-block">
+                  Slot <span className="text-accent-bright">battles</span>
+                  <HeadingHat />
+                </span>
               </h1>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
                 A viewer takes on the house. Both spin a slot — highest multiplier wins. Beat FinBuck, take the prize.

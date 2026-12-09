@@ -3,6 +3,8 @@ import Button from '../../components/Button'
 import CopyButton from '../../components/CopyButton'
 import CountUp from '../../components/CountUp'
 import Countdown from '../../components/Countdown'
+import Santa from '../../components/christmas/Santa'
+import { HeadingHat } from '../../components/christmas/Decorations'
 import HeadingGifts from '../../components/HeadingGifts'
 import Podium from '../../components/Podium'
 import Reveal from '../../components/Reveal'
@@ -87,6 +89,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams?:
           <HeadingGifts size="lg" variant={1} />
           <span className="block text-[clamp(4rem,16vw,9rem)] leading-[1] text-white">
             <CountUp value={race.prizePool} />
+            <HeadingHat />
           </span>
           {race.stakeOnly && (
             <span className="mt-1 block text-[clamp(1.9rem,7vw,4rem)] leading-[0.9] text-gold sm:mt-2">Stake Only</span>
@@ -249,7 +252,9 @@ export default async function LeaderboardPage({ searchParams }: { searchParams?:
 
           {/* Terms: how wagers are counted and when prizes are paid */}
           <div className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
-            <div className="bg-ink-raised/70 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]" style={{ clipPath: 'polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)' }}>
+            <div className="relative">
+            <Santa size={52} className="absolute right-5" style={{ top: -37 }} />
+            <div className="h-full bg-ink-raised/70 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]" style={{ clipPath: 'polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)' }}>
               <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent-bright">Weighted wagers</p>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">
                 Rankings use {PARTNER.name}&apos;s weighted wager, not the raw amount bet. How much of each bet counts
@@ -274,12 +279,16 @@ export default async function LeaderboardPage({ searchParams }: { searchParams?:
                 ))}
               </ul>
             </div>
-            <div className="bg-ink-raised/70 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]" style={{ clipPath: 'polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)' }}>
+            </div>
+            <div className="relative">
+            <Santa size={52} className="absolute right-5" style={{ top: -37 }} />
+            <div className="h-full bg-ink-raised/70 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]" style={{ clipPath: 'polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)' }}>
               <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">Prize payouts</p>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">
                 Prizes are paid 3–5 days after the leaderboard ends, once {PARTNER.name} has completed its checks on the
                 final standings. Accounts found breaking {PARTNER.name}&apos;s terms may be disqualified.
               </p>
+            </div>
             </div>
           </div>
 

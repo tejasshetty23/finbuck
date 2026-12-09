@@ -61,7 +61,7 @@ export default function Modal({
     >
       <div className="flex min-h-full items-center justify-center p-5">
         <div className={`w-full ${size === 'sm' ? 'max-w-sm' : 'max-w-md'}`} onClick={(e) => e.stopPropagation()}>
-          <Panel tone={tone} className="shadow-[0_30px_80px_rgba(0,0,0,0.6)]" innerClassName={innerClassName}>
+          <Panel tone={tone} santa={false} className="shadow-[0_30px_80px_rgba(0,0,0,0.6)]" innerClassName={innerClassName}>
             {title !== undefined && (
               <div className="mb-5 flex items-center justify-between gap-4">
                 <h4 className="font-display text-[1.6rem] leading-none text-white">{title}</h4>

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
-// The Christmas dressing (snow, lights, icicles, the sleigh, Santa's hat on
-// the logo, the snowman on the footer) switches itself on from 1 December to
+// The Christmas dressing (snow, lights, icicles, Santas, the snowman on the
+// footer, the festive headings) switches itself on from 1 December to
 // 6 January, by the visitor's own clock, and off again after. Nothing has to
 // be deployed either side.
 //

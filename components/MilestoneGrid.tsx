@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { MILESTONES } from '../lib/site'
+import Santa from './christmas/Santa'
 
 // The wager milestone cards: target wager, reward, and a coin in the corner
 // for the tier (bronze, silver, gold). Used on the Milestones page.
@@ -26,6 +27,7 @@ export default function MilestoneGrid() {
         const t = TIER[m.tier]
         return (
           <div key={m.wager} className="relative pt-3">
+            <Santa size={50} className="absolute left-3" style={{ top: 12 - 36 }} />
             <img
               src={t.coin}
               alt=""

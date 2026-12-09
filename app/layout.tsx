@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Film grain over the lot. */}
         <div aria-hidden className="grain pointer-events-none fixed inset-0 -z-10 opacity-[0.07]" />
         <Navbar />
-        {/* Snow, lights and icicles on the navbar, the sleigh. December to
+        {/* Snow, and lights and icicles on the navbar. December to
             6 January only; see components/christmas/season.ts. */}
         <Christmas />
         {/* Clipped sideways so decoration hanging past a heading (the gifts)

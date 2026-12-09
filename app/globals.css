@@ -504,40 +504,109 @@ textarea.field { height: auto; padding: 0.75rem 1rem; line-height: 1.5; resize: 
   100% { transform: translateY(70px) scale(0.8, 1.4); opacity: 0; }
 }
 
-/* Santa's sleigh: across the sky, bobbing, with a sparkle trail. */
-.xmas-sleigh { animation: xmas-sleigh 17s linear forwards; }
-@keyframes xmas-sleigh {
-  from { transform: translate(-320px, 0); }
-  to   { transform: translate(calc(100vw + 320px), -60px); }
-}
-.xmas-bob { animation: xmas-bob 1.3s ease-in-out infinite; }
-@keyframes xmas-bob {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50%      { transform: translateY(-5px) rotate(1deg); }
-}
-.xmas-trail {
-  background:
-    radial-gradient(circle, rgba(255, 240, 190, 0.95) 0 1.2px, transparent 2px) 0 0 / 14px 3px repeat-x,
-    linear-gradient(to left, rgba(255, 214, 107, 0.85), rgba(255, 214, 107, 0));
-  -webkit-mask-image: linear-gradient(to left, #000, transparent);
-  mask-image: linear-gradient(to left, #000, transparent);
-  border-radius: 9999px;
-  animation: xmas-trail 0.5s linear infinite;
-}
-@keyframes xmas-trail {
-  to { background-position: 14px 0, 0 0; }
-}
-.xmas-nose { animation: xmas-nose 1s steps(2, jump-none) infinite; }
-@keyframes xmas-nose {
-  0%   { opacity: 1; }
-  100% { opacity: 0.25; }
-}
-
-/* Santa's hat on the wordmark, with a jaunty tilt. */
-.xmas-hat { transform: rotate(-22deg); }
+/* Santa's hat on the wordmark, tilted to the right so its tip drops clear
+   of the snow along the top of the navbar. */
+.xmas-hat { transform: rotate(18deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-bulb { animation: none; transform: translateX(-50%); }
-  .xmas-halo, .xmas-glass, .xmas-nose { animation: none; }
+  .xmas-halo, .xmas-glass { animation: none; }
   .xmas-drip { display: none; }
+}
+
+/* ── Christmas headings ──
+   Only while html.xmas is set (components/christmas/Christmas.tsx adds it in
+   season). Big display headings go frosty white-to-ice with snow along the
+   top of every letter; their green words turn candy cane and their gold words
+   tinsel. text-shadow is swapped for drop-shadow throughout, because a text
+   shadow paints over gradient-filled text. */
+html.xmas :is(h1, h2).font-display,
+html.xmas :is(h1, h2).font-display > span.relative {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F4F9FF 40%, #B9D9FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.xmas :is(h1, h2).font-display {
+  filter: drop-shadow(0 -2px 0 #FFFFFF) drop-shadow(0 0 12px rgba(160, 210, 255, 0.35));
+}
+html.xmas :is(h1, h2).font-display * { text-shadow: none !important; }
+
+/* Green words keep their green (the frost on the heading would otherwise show
+   through them)... */
+html.xmas :is(h1, h2).font-display .text-accent-bright {
+  -webkit-text-fill-color: currentColor;
+  filter: drop-shadow(0 0 18px rgba(0, 255, 135, 0.35));
+}
+/* ...except REWARDS in the home page's headline, which goes candy cane. */
+html.xmas h1.xmas-hero .text-accent-bright {
+  background-image: repeating-linear-gradient(-45deg,
+    #FF2E45 0 0.16em, #FFFFFF 0.16em 0.27em, #00C96A 0.27em 0.32em, #FFFFFF 0.32em 0.43em);
+  background-size: 0.608em 0.608em; /* one stripe cycle across the diagonal */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 46, 69, 0.35));
+  animation: xmas-cane 3s linear infinite;
+}
+@keyframes xmas-cane {
+  to { background-position: 0.608em 0; }
+}
+
+html.xmas :is(h1, h2).font-display .text-gold {
+  background-image: linear-gradient(100deg, #FFB800 0%, #FFE58A 22%, #FFF6D0 28%, #FFC83D 36%, #E09A00 60%, #FFE58A 80%, #FFB800 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 61, 0.45));
+  animation: xmas-tinsel 4s linear infinite;
+}
+@keyframes xmas-tinsel {
+  from { background-position: 100% 0; }
+  to   { background-position: -150% 0; }
+}
+
+/* Eyebrow diamonds become baubles, red then green. */
+html.xmas p > span.rotate-45.bg-accent {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0 12%, #FF4D5E 30%, #B3121F 100%);
+  box-shadow: 0 0 8px rgba(255, 46, 69, 0.6);
+}
+html.xmas p > span.rotate-45.bg-accent ~ span.rotate-45.bg-accent {
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0 12%, #2BFF9A 30%, #00874A 100%);
+  box-shadow: 0 0 8px rgba(0, 255, 135, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.xmas :is(h1.xmas-hero .text-accent-bright, :is(h1, h2).font-display .text-gold) { animation: none; }
+}
+
+/* Peeking Santa (components/christmas/Santa.tsx): ducks behind the edge and
+   pops back up. */
+.xmas-santa-head { animation: xmas-peek 7s ease-in-out infinite; }
+@keyframes xmas-peek {
+  0%, 66%  { transform: translateY(0); }
+  74%, 84% { transform: translateY(40px); }
+  92%      { transform: translateY(-2px); }
+  96%, 100% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-santa-head { animation: none; }
+}
+
+/* FinBuck's Christmas greeting card (components/christmas/Greeting.tsx). */
+.xmas-greeting { animation: xmas-greeting-in 600ms cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+.xmas-greeting-out { animation: xmas-greeting-out 300ms ease-in both; }
+@keyframes xmas-greeting-in {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes xmas-greeting-out {
+  to { opacity: 0; transform: translateY(30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-greeting, .xmas-greeting-out { animation: none; }
 }

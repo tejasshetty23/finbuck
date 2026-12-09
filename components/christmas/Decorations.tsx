@@ -1,40 +1,68 @@
 'use client'
 
+import { useId, type CSSProperties } from 'react'
 import { useFestive } from './season'
 
 /**
  * Small Christmas touches that live inside existing components: Santa's hat
- * on the FinBuck wordmark, and a snow drift with a snowman along the top of
+ * on the FinBuck wordmark and on the last letter of each big heading, and a
+ * snow drift with a snowman along the top of
  * the footer. Each renders nothing out of season (see season.ts).
  */
 
-export function SantaHat({ size = 'md' }: { size?: 'md' | 'sm' }) {
-  const on = useFestive()
-  if (!on) return null
-  const w = size === 'md' ? 30 : 24
+/** Santa's hat: red cone flopping to the right, fur band, bobble. 40×32. */
+function Hat({ className = '', style }: { className?: string; style?: CSSProperties }) {
+  const id = useId().replace(/:/g, '')
   return (
-    <svg
-      aria-hidden
-      width={w}
-      height={w * 0.8}
-      viewBox="0 0 40 32"
-      className="xmas-hat pointer-events-none absolute z-10"
-      style={{ left: size === 'md' ? -11 : -9, top: size === 'md' ? -15 : -12 }}
-    >
+    <svg aria-hidden viewBox="0 0 40 32" className={`pointer-events-none ${className}`} style={style}>
       <defs>
-        <linearGradient id="xmas-hat-red" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${id}-red`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#FF4D4D" />
           <stop offset="1" stopColor="#B3121F" />
         </linearGradient>
       </defs>
       {/* Cone, flopping over to the right */}
-      <path d="M5 25 C7 14 13 5 23 3 C30 1.6 35 5 36.5 12 C34 9 30 8.4 27.6 10.6 C30 15 31.5 20 32 25 Z" fill="url(#xmas-hat-red)" />
+      <path d="M5 25 C7 14 13 5 23 3 C30 1.6 35 5 36.5 12 C34 9 30 8.4 27.6 10.6 C30 15 31.5 20 32 25 Z" fill={`url(#${id}-red)`} />
       {/* Fur band */}
       <rect x="2" y="22.5" width="33" height="8" rx="4" fill="#F4F7FF" />
       <path d="M5 26.5 Q9 24.5 13 26.5 T21 26.5 T29 26.5" stroke="#D2DCF0" strokeWidth="1" fill="none" />
       {/* Bobble */}
       <circle cx="36" cy="13.5" r="4" fill="#FFFFFF" />
     </svg>
+  )
+}
+
+export function SantaHat({ size = 'md' }: { size?: 'md' | 'sm' }) {
+  const on = useFestive()
+  if (!on) return null
+  const w = size === 'md' ? 30 : 24
+  return (
+    <Hat
+      className="xmas-hat absolute z-10"
+      style={{ width: w, height: w * 0.8, left: size === 'md' ? -11 : -9, top: size === 'md' ? -13 : -11 }}
+    />
+  )
+}
+
+/**
+ * Santa's hat on the last letter of a heading. Put it straight after the
+ * heading's text: it's a zero-width marker that follows the last letter
+ * wherever the line wraps, and the hat sits on that letter's top-right
+ * corner. Sized in em, so it scales with the heading.
+ */
+export function HeadingHat() {
+  const on = useFestive()
+  if (!on) return null
+  return (
+    // The marker is exactly cap height (Big Shoulders' capitals are 0.8em),
+    // so its top is the top of the last letter. The brim rests there, over the
+    // letter's right two-thirds, tipped to the right onto the corner.
+    <span aria-hidden className="pointer-events-none relative inline-block h-[0.8em] w-0 align-baseline">
+      <Hat
+        className="absolute"
+        style={{ width: '0.46em', height: '0.368em', left: '-0.33em', bottom: 'calc(100% - 0.05em)', transform: 'rotate(14deg)', transformOrigin: '45% 90%' }}
+      />
+    </span>
   )
 }
 

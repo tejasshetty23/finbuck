@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import Santa from './christmas/Santa'
 
 // The site's card. Same geometry as the podium and the buttons — top-left and
 // bottom-right corners cut at 45° — so every surface on the site reads as one
@@ -39,6 +40,7 @@ export default function Panel({
   className = '',
   innerClassName = '',
   style,
+  santa = true,
 }: {
   children: ReactNode
   tone?: Tone
@@ -47,16 +49,27 @@ export default function Panel({
   /** Applied to the inner (fill) layer — use for padding and layout. */
   innerClassName?: string
   style?: CSSProperties
+  /** A peeking Santa over the top edge at Christmas (see components/christmas). */
+  santa?: boolean
 }) {
   const t = TONE[tone]
-  return (
-    <div className={className} style={{ ...style, clipPath: chamfer(CUT), padding: BORDER, background: t.edge }}>
+  const card = (cls: string, st?: CSSProperties) => (
+    <div className={cls} style={{ ...st, clipPath: chamfer(CUT), padding: BORDER, background: t.edge }}>
       <div
         className={`relative h-full ${innerClassName}`}
         style={{ clipPath: chamfer(CUT - (2 - Math.SQRT2) * BORDER), background: t.fill }}
       >
         {children}
       </div>
+    </div>
+  )
+  if (!santa) return card(className, style)
+  // The clip-path would cut off anything poking out, so Santa sits on an
+  // unclipped wrapper that takes the outer classes instead.
+  return (
+    <div className={`relative ${className}`} style={style}>
+      {card('h-full')}
+      <Santa className="absolute right-7" style={{ top: -46 }} />
     </div>
   )
 }

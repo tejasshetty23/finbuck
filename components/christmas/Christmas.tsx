@@ -1,17 +1,18 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Greeting from './Greeting'
 import RoofLights from './RoofLights'
-import Sleigh from './Sleigh'
 import Snowfall from './Snowfall'
 import { useFestive } from './season'
 
 /**
  * The site-wide Christmas layer, mounted once in app/layout.tsx: snow over
- * every page, the navbar dressed in snow, icicles and lights, and Santa's
- * sleigh passing now and then. A snowflake button in the corner lets a
- * visitor turn the snow and sleigh off (remembered in this browser); the
- * lights stay up. Out of season it renders nothing (see season.ts).
+ * every page and the navbar dressed in snow, icicles and lights. A snowflake
+ * button in the corner lets a visitor turn the snow off (remembered in this
+ * browser); the
+ * lights stay up. It also sets html.xmas, which dresses the big headings
+ * (see globals.css). Out of season it renders nothing (see season.ts).
  */
 
 const KEY = 'fb-snow'
@@ -27,6 +28,12 @@ export default function Christmas() {
       /* storage blocked: snow stays on */
     }
   }, [])
+
+  // Festive headings (globals.css, html.xmas).
+  useEffect(() => {
+    document.documentElement.classList.toggle('xmas', on)
+    return () => document.documentElement.classList.remove('xmas')
+  }, [on])
 
   if (!on) return null
 
@@ -44,8 +51,8 @@ export default function Christmas() {
   return (
     <>
       <RoofLights />
+      <Greeting />
       {snow && <Snowfall />}
-      {snow && <Sleigh />}
       <button
         type="button"
         onClick={toggle}

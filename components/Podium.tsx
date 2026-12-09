@@ -1,5 +1,6 @@
 import CountUp from './CountUp'
 import { maskName, usd, type Competitor } from '../lib/leaderboard'
+import Santa from './christmas/Santa'
 
 /** Podium name size: full size up to 10 characters, then scaled down to fit. */
 function nameSize(name: string, first: boolean) {
@@ -48,6 +49,7 @@ function Card({ place, entry, prize }: { place: Place; entry: Competitor | null;
     // Room above for the tab, which sits outside the clipped panel so the
     // cut corners don't slice it.
     <div className="relative pt-3">
+      <Santa size={52} className="absolute right-3" style={{ top: 12 - 37 }} />
       <span
         className="font-display absolute left-1/2 top-0 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-sm px-4 py-0.5 text-base tracking-[0.04em] text-[#0B0E2A]"
         style={{ background: t.color, boxShadow: `0 4px 18px rgba(${t.rgb},0.35)` }}

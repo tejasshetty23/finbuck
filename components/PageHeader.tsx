@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import HeadingGifts from './HeadingGifts'
+import { HeadingHat } from './christmas/Decorations'
 
 /**
  * The opener every inner page shares: a tracked eyebrow between two rules, the
@@ -46,6 +47,7 @@ export default function PageHeader({
         <span className="relative inline-block">
           {title}
           <HeadingGifts variant={eyebrow.length} />
+          <HeadingHat />
         </span>
       </h1>
       {children && (

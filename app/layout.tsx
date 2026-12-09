@@ -3,6 +3,7 @@ import './globals.css'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import BackgroundCoins from '../components/BackgroundCoins'
+import Christmas from '../components/christmas/Christmas'
 
 // Link previews (Discord, X, iMessage) resolve the share image against this
 // base. On Vercel it's the deployment's own production address, so a Vercel
@@ -63,6 +64,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Film grain over the lot. */}
         <div aria-hidden className="grain pointer-events-none fixed inset-0 -z-10 opacity-[0.07]" />
         <Navbar />
+        {/* Snow, lights and icicles on the navbar, the sleigh. December to
+            6 January only; see components/christmas/season.ts. */}
+        <Christmas />
         {/* Clipped sideways so decoration hanging past a heading (the gifts)
             can never widen the page; clip, not hidden, so nothing becomes a
             scroll container. */}

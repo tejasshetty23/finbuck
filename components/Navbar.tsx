@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import Button from './Button'
 import { PartnerWordmark } from './PartnerLogo'
 import { CODE, PARTNER, SIGNUP_URL, SOCIALS } from '../lib/site'
+import { SantaHat } from './christmas/Decorations'
 
 // Header modelled on the YUNGREAL × Gamdom bar: a two-tone wordmark with the
 // partner logo, uppercase items that each carry a line icon (the current page
@@ -110,7 +111,8 @@ export function Wordmark({ className = 'text-[22px]' }: { className?: string }) 
 /** Wordmark × partner, as one link home. */
 export function Lockup({ size = 'md' }: { size?: 'md' | 'sm' }) {
   return (
-    <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={`FinBuck × ${PARTNER.name} — home`}>
+    <Link href="/" className="relative flex items-center gap-3 shrink-0" aria-label={`FinBuck × ${PARTNER.name} — home`}>
+      <SantaHat size={size} />
       <Wordmark className={size === 'md' ? 'text-[30px] sm:text-[34px]' : 'text-[28px]'} />
       <span className="text-faint text-sm font-semibold">×</span>
       <PartnerWordmark className={size === 'md' ? 'h-7 sm:h-8' : 'h-7'} />

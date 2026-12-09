@@ -446,3 +446,98 @@ textarea.field { height: auto; padding: 0.75rem 1rem; line-height: 1.5; resize: 
 @media (prefers-reduced-motion: reduce) {
   .next-round { animation: none; filter: drop-shadow(0 0 10px rgba(255,200,61,0.6)); }
 }
+
+/* ── Christmas (components/christmas) ── */
+
+/* Light bulbs: each glows and dims in turn (three groups, so the string
+   chases), and swings a little on the wire. */
+.xmas-bulb {
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  animation: xmas-sway 3.2s ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+.xmas-halo {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--c) 0%, transparent 62%);
+  opacity: 0.55;
+  animation: xmas-halo 2.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.xmas-glass {
+  animation: xmas-glass 2.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes xmas-halo {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 0.08; }
+}
+@keyframes xmas-glass {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+@keyframes xmas-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-4deg); }
+  50%      { transform: translateX(-50%) rotate(4deg); }
+}
+
+/* A water drop forming on an icicle's tip, then falling. */
+.xmas-drip {
+  width: 3px;
+  height: 4px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: rgba(215, 235, 255, 0.95);
+  box-shadow: 0 0 4px rgba(190, 220, 255, 0.9);
+  transform: scale(0);
+  animation: xmas-drip 5s ease-in infinite;
+}
+@keyframes xmas-drip {
+  0%   { transform: translateY(0) scale(0); opacity: 1; }
+  55%  { transform: translateY(1px) scale(1); opacity: 1; }
+  70%  { transform: translateY(2px) scale(1.1, 1.25); opacity: 1; }
+  100% { transform: translateY(70px) scale(0.8, 1.4); opacity: 0; }
+}
+
+/* Santa's sleigh: across the sky, bobbing, with a sparkle trail. */
+.xmas-sleigh { animation: xmas-sleigh 17s linear forwards; }
+@keyframes xmas-sleigh {
+  from { transform: translate(-320px, 0); }
+  to   { transform: translate(calc(100vw + 320px), -60px); }
+}
+.xmas-bob { animation: xmas-bob 1.3s ease-in-out infinite; }
+@keyframes xmas-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50%      { transform: translateY(-5px) rotate(1deg); }
+}
+.xmas-trail {
+  background:
+    radial-gradient(circle, rgba(255, 240, 190, 0.95) 0 1.2px, transparent 2px) 0 0 / 14px 3px repeat-x,
+    linear-gradient(to left, rgba(255, 214, 107, 0.85), rgba(255, 214, 107, 0));
+  -webkit-mask-image: linear-gradient(to left, #000, transparent);
+  mask-image: linear-gradient(to left, #000, transparent);
+  border-radius: 9999px;
+  animation: xmas-trail 0.5s linear infinite;
+}
+@keyframes xmas-trail {
+  to { background-position: 14px 0, 0 0; }
+}
+.xmas-nose { animation: xmas-nose 1s steps(2, jump-none) infinite; }
+@keyframes xmas-nose {
+  0%   { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+/* Santa's hat on the wordmark, with a jaunty tilt. */
+.xmas-hat { transform: rotate(-22deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb { animation: none; transform: translateX(-50%); }
+  .xmas-halo, .xmas-glass, .xmas-nose { animation: none; }
+  .xmas-drip { display: none; }
+}

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Lockup } from './Navbar'
+import { SnowDrift } from './christmas/Decorations'
 import { CODE, PARTNER, SOCIALS } from '../lib/site'
 
 // Footer after benny.gg: lockup and a one-line pitch on the left, link columns,
@@ -22,7 +23,8 @@ const linkCls = 'text-sm text-muted hover:text-white transition-colors'
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-white/[0.06] bg-ink-deep">
+    <footer className="relative mt-24 border-t border-white/[0.06] bg-ink-deep">
+      <SnowDrift />
       <div className="mx-auto max-w-6xl px-6 pt-14 pb-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>

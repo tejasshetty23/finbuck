@@ -22,7 +22,8 @@ type Perk = {
   /** Small chip above the number: who it's for, or how often. */
   tag: string
   /** The hook, set large in the display face. */
-  lead: string
+  /** The big figure. Optional: a card can go without one. */
+  lead?: string
   title: string
   desc: string
   /** Short steps, shown as a checklist. */
@@ -66,7 +67,6 @@ const PERKS: Perk[] = [
   },
   {
     tag: 'Every rank-up',
-    lead: '100%',
     title: 'Rank up bonus boost',
     desc: 'Every level-up bonus Stake pays you is doubled while you play under code BUCK.',
     steps: ["Climb Stake's VIP ranks", 'Each rank-up bonus doubled'],
@@ -137,7 +137,7 @@ function PerkGrid({
                 </span>
               </h2>
               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
-                Stacked on top of {site}&apos;s own rewards, only for players under code {CODE}.
+                Stacked on top of {site}&apos;s own rewards, only for players under code {CODE}. Rewards must be claimed within 72 hours.
               </p>
             </div>
             {showLeaderboard && (
@@ -185,8 +185,8 @@ function PerkGrid({
                       {p.tag}
                     </span>
 
-                    <span className={`font-display mt-6 text-[3.6rem] leading-none ${c.text}`}>{p.lead}</span>
-                    <h3 className="font-display mt-2 text-[2rem] leading-none text-white">{p.title}</h3>
+                    {p.lead && <span className={`font-display mt-6 text-[3.6rem] leading-none ${c.text}`}>{p.lead}</span>}
+                    <h3 className={`font-display text-[2rem] leading-none text-white ${p.lead ? 'mt-2' : 'mt-6'}`}>{p.title}</h3>
                     <p className="mt-4 text-[15px] leading-relaxed text-muted">{p.desc}</p>
 
                     <ul className="mt-6 space-y-3.5">

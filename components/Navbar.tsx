@@ -112,8 +112,7 @@ export function Wordmark({ className = 'text-[22px]' }: { className?: string }) 
 export function Lockup({ size = 'md' }: { size?: 'md' | 'sm' }) {
   return (
     <Link href="/" className="relative flex items-center gap-3 shrink-0" aria-label={`FinBuck × ${PARTNER.name} — home`}>
-      {/* Santa's hat on the footer's logo only; the navbar's logo is left plain. */}
-      {size === 'sm' && <SantaHat size="sm" />}
+      <SantaHat size={size} />
       <Wordmark className={size === 'md' ? 'text-[30px] sm:text-[34px]' : 'text-[28px]'} />
       <span className="text-faint text-sm font-semibold">×</span>
       <PartnerWordmark className={size === 'md' ? 'h-7 sm:h-8' : 'h-7'} />

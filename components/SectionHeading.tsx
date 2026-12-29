@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import HeadingGifts from './HeadingGifts'
-import { HeadingHat } from './christmas/Decorations'
 
 /**
  * Section opener. A tracked eyebrow set between two rules with a green
@@ -12,16 +11,11 @@ export default function SectionHeading({
   title,
   children,
   className = '',
-  hat = true,
 }: {
   eyebrow: string
   title: ReactNode
   children?: ReactNode
   className?: string
-  /** Santa's hat on the title's last letter at Christmas. Turn off and place a
-   *  <HeadingHat /> yourself for a title over several lines, so it sits on the
-   *  top line. */
-  hat?: boolean
 }) {
   return (
     <div className={`text-center ${className}`}>
@@ -36,7 +30,6 @@ export default function SectionHeading({
         <span className="relative inline-block">
           {title}
           <HeadingGifts variant={eyebrow.length} />
-          {hat && <HeadingHat />}
         </span>
       </h2>
       {children && <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">{children}</p>}

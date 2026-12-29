@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import Button from '../../components/Button'
 import CopyButton from '../../components/CopyButton'
 import CountUp from '../../components/CountUp'
-import { HeadingHat } from '../../components/christmas/Decorations'
 import HeadingGifts from '../../components/HeadingGifts'
 import PageHeader from '../../components/PageHeader'
 import PlatformSwitch from '../../components/PlatformSwitch'
@@ -133,7 +132,6 @@ function PerkGrid({
                 <span className="relative inline-block">
                   Perks that <span className="text-accent-bright">pay out</span>
                   <HeadingGifts side="right" variant={2} />
-                  <HeadingHat />
                 </span>
               </h2>
               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
@@ -323,7 +321,6 @@ function StakeUsRewards() {
             <span className="relative inline-block">
               Your <span className="text-gold">{PARTNER_US.name}</span> welcome
               <HeadingGifts side="right" variant={1} />
-              <HeadingHat />
             </span>
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">

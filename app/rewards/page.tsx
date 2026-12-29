@@ -184,7 +184,13 @@ function PerkGrid({
                     </span>
 
                     {p.lead && <span className={`font-display mt-6 text-[3.6rem] leading-none ${c.text}`}>{p.lead}</span>}
-                    <h3 className={`font-display text-[2rem] leading-none text-white ${p.lead ? 'mt-2' : 'mt-6'}`}>{p.title}</h3>
+                    <h3 className={`font-display text-[2rem] leading-none text-white ${p.lead ? 'mt-2' : 'mt-6'}`}>{p.title.startsWith('Rank up') ? (
+                        <>
+                          <span className="text-gold">Rank up</span>{p.title.slice('Rank up'.length)}
+                        </>
+                      ) : (
+                        p.title
+                      )}</h3>
                     <p className="mt-4 text-[15px] leading-relaxed text-muted">{p.desc}</p>
 
                     <ul className="mt-6 space-y-3.5">

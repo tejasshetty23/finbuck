@@ -21,8 +21,7 @@ type Perk = {
   /** Small chip above the number: who it's for, or how often. */
   tag: string
   /** The hook, set large in the display face. */
-  /** The big figure. Optional: a card can go without one. */
-  lead?: string
+  lead: string
   title: string
   desc: string
   /** Short steps, shown as a checklist. */
@@ -66,7 +65,8 @@ const PERKS: Perk[] = [
   },
   {
     tag: 'Every rank-up',
-    title: 'Rank up bonus boost',
+    lead: 'Rank up',
+    title: 'Bonus boost',
     desc: 'Every level-up bonus Stake pays you is doubled while you play under code BUCK.',
     steps: ["Climb Stake's VIP ranks", 'Each rank-up bonus doubled'],
     ribbon: 'Top perk',
@@ -183,14 +183,8 @@ function PerkGrid({
                       {p.tag}
                     </span>
 
-                    {p.lead && <span className={`font-display mt-6 text-[3.6rem] leading-none ${c.text}`}>{p.lead}</span>}
-                    <h3 className={`font-display text-[2rem] leading-none text-white ${p.lead ? 'mt-2' : 'mt-6'}`}>{p.title.startsWith('Rank up') ? (
-                        <>
-                          <span className="text-gold">Rank up</span>{p.title.slice('Rank up'.length)}
-                        </>
-                      ) : (
-                        p.title
-                      )}</h3>
+                    <span className={`font-display mt-6 text-[3.6rem] leading-none ${c.text}`}>{p.lead}</span>
+                    <h3 className="font-display mt-2 text-[2rem] leading-none text-white">{p.title}</h3>
                     <p className="mt-4 text-[15px] leading-relaxed text-muted">{p.desc}</p>
 
                     <ul className="mt-6 space-y-3.5">
@@ -227,6 +221,22 @@ function PerkGrid({
             )
           })}
         </div>
+
+        {/* Fair play warning */}
+        <Reveal>
+          <div
+            className="mx-auto mt-8 flex max-w-3xl items-start gap-3 bg-[#FF6B6B]/[0.08] p-4 shadow-[inset_0_0_0_1px_rgba(255,107,107,0.35)] sm:items-center"
+            style={{ clipPath: 'polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)' }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" strokeWidth={2} className="mt-0.5 h-5 w-5 shrink-0 sm:mt-0" aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a1.5 1.5 0 001.29 2.25h17.78A1.5 1.5 0 0022.18 18L13.71 3.86a1.5 1.5 0 00-2.42 0z" />
+            </svg>
+            <p className="text-[13px] leading-relaxed text-muted">
+              <span className="font-bold text-[#FF6B6B]">Fair play: </span>
+              Anyone found abusing wagers will be removed and have their rewards and prizes terminated.
+            </p>
+          </div>
+        </Reveal>
       </div>
   )
 }
